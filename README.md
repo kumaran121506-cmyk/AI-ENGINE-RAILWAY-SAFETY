@@ -1,23 +1,17 @@
-# AI-Railway-Safety-System
+# AI Railway Safety System
 
-## Run the combined system
+Simulation prototype for flagging railway risks: overspeed, collision and signal mismatch.
 
-From PowerShell:
+**Stack:** Python, FastAPI, SQLAlchemy, SQLite, scikit-learn, HTML/CSS/JS
 
-```powershell
-Set-Location .
+## Run (PowerShell)
+```
+pip install -r backend/requirements.txt
 .\run-process.ps1
 ```
+Dashboard: http://localhost:5175. Tests: `cd backend; python -m pytest`
 
-Open the dashboard at `http://localhost:5175/`. It reads live data from the FastAPI backend at `http://localhost:8000/api/v1`.
+The standalone ML scripts also need pandas and scikit-learn.
 
-To run the services separately:
-
-```powershell
-Set-Location .\backend
-py -3 main.py
-
-# In another terminal
-Set-Location .
-py -3 -m http.server 5175 --directory frontend
-```
+## Limitations
+The Random Forest model is trained on synthetic, rule-labelled data and is separate from the backend. Not for real railway use.

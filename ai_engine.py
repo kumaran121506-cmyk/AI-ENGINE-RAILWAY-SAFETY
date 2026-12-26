@@ -1,5 +1,6 @@
 import pandas as pd
 import pickle
+from rules import risk_level
 
 # Load trained AI model
 with open("railway_risk_model.pkl", "rb") as file:
@@ -78,12 +79,10 @@ ai_prediction = model.predict(new_data)[0]
 # FINAL RISK DECISION
 # ==============================
 
-if collision_risk or signal_risk or overspeed:
-    final_risk = "HIGH RISK"
-elif ai_prediction == "MEDIUM":
-    final_risk = "MEDIUM RISK"
-else:
-    final_risk = "SAFE"
+_, level = risk_level(
+    train_speed, speed_limit, distance, braking_distance, signal_status
+)
+final_risk = "SAFE" if level == "SAFE" else level + " RISK"
 
 
 # ==============================
