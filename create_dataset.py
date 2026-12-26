@@ -1,5 +1,8 @@
 import pandas as pd
 import random
+from rules import risk_level
+
+random.seed(42)
 
 data = []
 
@@ -11,25 +14,9 @@ for i in range(5000):
     signal_status = random.choice(["GREEN", "YELLOW", "RED"])
     direction = random.choice(["NORTH", "SOUTH", "EAST", "WEST"])
 
-    risk_score = 0
-
-    if train_speed > speed_limit:
-        risk_score += 30
-
-    if distance < braking_distance:
-        risk_score += 40
-
-    if signal_status == "RED":
-        risk_score += 30
-    elif signal_status == "YELLOW":
-        risk_score += 10
-
-    if risk_score >= 70:
-        risk_level = "HIGH"
-    elif risk_score >= 30:
-        risk_level = "MEDIUM"
-    else:
-        risk_level = "SAFE"
+    risk_score, level = risk_level(
+        train_speed, speed_limit, distance, braking_distance, signal_status
+    )
 
     data.append([
         train_speed,
@@ -39,7 +26,7 @@ for i in range(5000):
         signal_status,
         direction,
         risk_score,
-        risk_level
+        level
     ])
 
 columns = [
